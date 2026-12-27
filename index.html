@@ -534,6 +534,120 @@ section:not(.hero)::before{
 .quest-body p{color:#c1c9db; font-size:14.5px;}
 .quest-body p + p{margin-top:8px;}
 
+/* ---------- WORK SHOWCASE ---------- */
+.showcase-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+}
+.work-card{
+  min-width:0;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 16px 44px rgba(0,0,0,.16);
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.work-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(169,199,255,.38);
+  box-shadow:0 24px 58px rgba(0,0,0,.26),0 0 30px rgba(96,133,210,.08);
+}
+.work-preview{
+  height:190px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid var(--line);
+}
+.work-preview::before,
+.work-preview::after{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  filter:blur(1px);
+}
+.work-preview::before{width:220px;height:220px;right:-70px;top:-130px;}
+.work-preview::after{width:120px;height:120px;left:-36px;bottom:-72px;}
+.preview-greenbite{background:linear-gradient(135deg,#173a2f,#86a94d 65%,#dce6aa);}
+.preview-greenbite::before{background:#f6eed0;}
+.preview-greenbite::after{background:#e6bd58;}
+.preview-esports{background:linear-gradient(135deg,#17152c,#5746a8,#ec7aa7);}
+.preview-esports::before{background:#202a70;}
+.preview-esports::after{background:#ffb0d2;}
+.preview-social{background:linear-gradient(135deg,#17233a,#3268a8,#eecb78);}
+.preview-social::before{background:#b9d7ee;}
+.preview-social::after{background:#ff7657;}
+.preview-portfolio{background:linear-gradient(135deg,#080d20,#1d3f78,#6a78d1);}
+.preview-portfolio::before{background:#a0bcff;}
+.preview-portfolio::after{background:#9b7ed2;}
+.preview-code{background:linear-gradient(135deg,#151b34,#4f608f,#91a7cf);}
+.preview-code::before{background:#7dd3fc;}
+.preview-code::after{background:#b7a9ff;}
+.preview-tld{background:linear-gradient(135deg,#251a36,#8b4a76,#d79b67);}
+.preview-tld::before{background:#f3bb7a;}
+.preview-tld::after{background:#c47d9d;}
+.preview-brand{display:flex;width:74%;height:54%;align-items:center;justify-content:center;position:relative;z-index:2;}
+.preview-greenbite .preview-brand{
+  border-radius:24px;
+  background:#f5f0d7;
+  color:#1d4b35;
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:-1px;
+  box-shadow:0 18px 40px rgba(24,54,37,.28);
+}
+.preview-esports .preview-brand,
+.preview-social .preview-brand,
+.preview-portfolio .preview-brand,
+.preview-code .preview-brand,
+.preview-tld .preview-brand{
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:14px;
+  background:rgba(7,10,28,.54);
+  color:#fff;
+  font-family:'DM Mono',monospace;
+  font-size:15px;
+  letter-spacing:1px;
+  backdrop-filter:blur(8px);
+  box-shadow:0 18px 40px rgba(5,8,22,.22);
+}
+.work-content{padding:24px 24px 26px;}
+.work-kicker{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+  color:var(--muted);
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+}
+.work-content h3{font-size:20px;margin-bottom:8px;}
+.work-content p{color:#c1c9db;font-size:14px;margin-bottom:18px;}
+.work-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+.work-tags span{
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:5px 9px;
+  color:var(--hp);
+  font-size:10px;
+  font-family:'DM Mono',monospace;
+}
+.work-link{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  color:var(--gold);
+  font-size:13px;
+  font-weight:700;
+}
+.work-link:hover{text-decoration:underline;text-underline-offset:4px;}
+
 /* ---------- LEVEL HISTORY (EDUCATION) ---------- */
 .timeline{position:relative; padding-left:34px;}
 .timeline::before{
@@ -666,6 +780,7 @@ footer{
   .cta-row .btn{min-height:48px;}
   .stat-sheet{grid-template-columns:repeat(2,minmax(0,1fr));}
   .quest-card{grid-template-columns:1fr; gap:16px;}
+  .showcase-grid{grid-template-columns:1fr;}
   .contact-wrap{grid-template-columns:1fr; gap:24px;}
   .nav-links{
     position:fixed; top:64px; right:auto; bottom:0; left:0;
@@ -774,7 +889,7 @@ footer{
     <a href="#home">Home</a>
     <a href="#stats">Skills</a>
     <a href="#experience">Experience</a>
-    <a href="#quests">Projects</a>
+    <a href="#quests">Work Showcase</a>
     <a href="#achievements">Achievements</a>
     <a href="#levels">Education</a>
     <a href="#contact">Contact</a>
@@ -799,8 +914,8 @@ footer{
         <div class="proof-point"><strong>7</strong><span>public repositories</span></div>
       </div>
       <div class="cta-row">
-        <a href="Divyanshu_Giri_Resume.pdf" class="btn btn-primary" download>DOWNLOAD RESUME</a>
-        <a href="#quests" class="btn btn-ghost">VIEW PROJECTS</a>
+        <a href="file:///c:/Users/welcome/Downloads/Divyanshu%20Giri%20-%20Resume.pdf" class="btn btn-primary" target="_blank">DOWNLOAD RESUME</a>
+        <a href="#quests" class="btn btn-ghost">VIEW MY WORK</a>
         <a href="mailto:divyanshusk0405@gmail.com" class="btn btn-ghost">CONTACT ME</a>
       </div>
       <div class="ammo-readout mono">Neemuch, India · Open to remote work and relocation</div>
@@ -917,52 +1032,96 @@ footer{
   </div>
 </section>
 
-<!-- QUEST LOG / PROJECTS -->
+<!-- WORK SHOWCASE -->
 <section id="quests">
   <div class="section-head">
-    <span class="section-tag">03 / SELECTED WORK</span>
-    <h2 class="section-title">Selected Projects</h2>
-    <p class="section-sub">Web engineering and playable game prototypes across seven public repositories.</p>
+    <span class="section-tag">03 / WORK SHOWCASE</span>
+    <h2 class="section-title">Creative & Development Work</h2>
+    <p class="section-sub">A selection of graphic design concepts and hands-on coding projects, from brand visuals to interactive web experiences.</p>
   </div>
 
-  <div class="quest-list">
+  <div class="showcase-grid">
+    <article class="work-card">
+      <div class="work-preview preview-greenbite">
+        <div class="preview-brand">GREENBITE</div>
+      </div>
+      <div class="work-content">
+        <div class="work-kicker"><span>Graphic Identity</span><span>Concept Project</span></div>
+        <h3>GreenBite Brand Identity</h3>
+        <p>A complete concept identity for a healthy snack brand, covering logo direction, packaging language, brand guidelines, and promotional graphics.</p>
+        <div class="work-tags"><span>Logo</span><span>Packaging</span><span>Brand Guidelines</span></div>
+        <a class="work-link" href="https://github.com/Divyanshu-giri04/GRAPHIC-DESIGNING-PROJECT-1" target="_blank" rel="noopener noreferrer">View design project ↗</a>
+      </div>
+    </article>
 
-    <div class="quest-card main-quest">
-      <div class="quest-meta">
-        <span class="quest-type">Game Design · PyGame</span>
-        <span class="quest-status">2 Playable Titles</span>
+    <article class="work-card">
+      <div class="work-preview preview-esports">
+        <div class="preview-brand">DRE / ESPORTS</div>
       </div>
-      <div class="quest-body">
-        <h3>Fractured Archive: Last Loreweaver & Stack Man</h3>
-        <p>Two playable game titles featuring survival resource loops, custom GUI, audio integration, and responsive control tuning.</p>
+      <div class="work-content">
+        <div class="work-kicker"><span>Esports Branding</span><span>Design Concept</span></div>
+        <h3>Esports Team Visual System</h3>
+        <p>A high-energy team identity concept for social posts, match announcements, and streaming graphics using bold typography and coordinated neon accents.</p>
+        <div class="work-tags"><span>Social Media</span><span>Typography</span><span>Team Branding</span></div>
+        <a class="work-link" href="https://github.com/Divyanshu-giri04/GRAPHIC-DESIGNING-PROJECT-1" target="_blank" rel="noopener noreferrer">View related work ↗</a>
       </div>
-    </div>
+    </article>
 
-    <div class="quest-card">
-      <div class="quest-meta">
-        <span class="quest-type">Web Engineering</span>
-        <span class="quest-status">Featured work</span>
+    <article class="work-card">
+      <div class="work-preview preview-social">
+        <div class="preview-brand">SOCIAL / CAMPAIGN</div>
       </div>
-      <div class="quest-body">
-        <h3>ContentMate, TLD & BackendPortfolio</h3>
-        <p>Web projects across seven public repositories, including ContentMate (TypeScript), TLD (JavaScript), and modular backend systems.</p>
+      <div class="work-content">
+        <div class="work-kicker"><span>Social Graphics</span><span>Design Concept</span></div>
+        <h3>Campaign Creative Collection</h3>
+        <p>A reusable set of promotional post layouts built around clear hierarchy, consistent spacing, readable headlines, and platform-ready compositions.</p>
+        <div class="work-tags"><span>Posters</span><span>Campaign</span><span>Content Design</span></div>
+        <a class="work-link" href="https://github.com/Divyanshu-giri04/GRAPHIC-DESIGNING-PROJECT-1" target="_blank" rel="noopener noreferrer">View design project ↗</a>
       </div>
-    </div>
+    </article>
 
-    <div class="quest-card">
-      <div class="quest-meta">
-        <span class="quest-type">Web Development · Internship</span>
-        <span class="quest-status">2 Applications</span>
+    <article class="work-card">
+      <div class="work-preview preview-portfolio">
+        <div class="preview-brand">PORTFOLIO / UI</div>
       </div>
-      <div class="quest-body">
+      <div class="work-content">
+        <div class="work-kicker"><span>Frontend</span><span>HTML / CSS</span></div>
+        <h3>Personal Portfolio</h3>
+        <p>A responsive, immersive portfolio website featuring custom layouts, motion effects, mobile navigation, and a structured showcase for creative and technical work.</p>
+        <div class="work-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <a class="work-link" href="https://github.com/Divyanshu-giri04/portfolio" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+      </div>
+    </article>
+
+    <article class="work-card">
+      <div class="work-preview preview-code">
+        <div class="preview-brand">IMAGE / GALLERY</div>
+      </div>
+      <div class="work-content">
+        <div class="work-kicker"><span>Web Application</span><span>Internship Project</span></div>
         <h3>Image Gallery & Calculator</h3>
-        <p>Two responsive web applications built with HTML5, CSS3, and JavaScript during a frontend internship.</p>
+        <p>Two focused frontend applications: a responsive image gallery and a functional calculator built with semantic HTML, CSS, and JavaScript.</p>
+        <div class="work-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <a class="work-link" href="https://github.com/Divyanshu-giri04/CodeAlpha_ImageGallery" target="_blank" rel="noopener noreferrer">View gallery repo ↗</a>
       </div>
-    </div>
+    </article>
 
+    <article class="work-card">
+      <div class="work-preview preview-tld">
+        <div class="preview-brand">TLD / JAVASCRIPT</div>
+      </div>
+      <div class="work-content">
+        <div class="work-kicker"><span>Web Development</span><span>JavaScript</span></div>
+        <h3>TLD & Backend Projects</h3>
+        <p>A collection of JavaScript and backend work from the TLD, BackendPortfolio, OIBSIP, and TeamForge repositories, covering practical web logic and modular systems.</p>
+        <div class="work-tags"><span>JavaScript</span><span>Backend</span><span>Git</span></div>
+        <a class="work-link" href="https://github.com/Divyanshu-giri04/TLD" target="_blank" rel="noopener noreferrer">View TLD repository ↗</a>
+      </div>
+    </article>
   </div>
-  <p class="section-sub">
-    <a href="https://github.com/Divyanshu-giri04?tab=repositories" target="_blank" rel="noopener noreferrer">Explore all 7 public repositories on GitHub ↗</a>
+
+  <p class="section-sub" style="margin-top:28px;">
+    <a href="https://github.com/Divyanshu-giri04?tab=repositories" target="_blank" rel="noopener noreferrer">Explore all repositories on GitHub ↗</a>
   </p>
 </section>
 
@@ -1059,7 +1218,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 const revealElements = document.querySelectorAll(
-  '.section-head, .skill-item, .quest-card, .tl-item, .contact-wrap'
+  '.section-head, .skill-item, .quest-card, .work-card, .tl-item, .contact-wrap'
 );
 if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
   const revealObserver = new IntersectionObserver((entries, observer) => {
